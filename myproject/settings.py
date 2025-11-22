@@ -20,10 +20,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-!=lh48r*n+y+d@qk8v*v9heok9qo)7%*^^=gvdjkfgi%+xkl%m'
-
-# SECURITY WARNING: don't run with debug turned on in production!
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'fallback-key-for-local-development')
 DEBUG = False
+
+# Опціонально: додайте перевірку для продакшну
+if not os.environ.get('DJANGO_SECRET_KEY') and not DEBUG:
+    raise ValueError("DJANGO_SECRET_KEY environment variable must be set in production!")
+
+
 
 ALLOWED_HOSTS = ['fmwmf.pythonanywhere.com']
 
